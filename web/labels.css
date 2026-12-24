@@ -1,0 +1,9 @@
+/* The printable sheet of pot labels (SPEC §5.5): a grid of 4 cm labels, the page's chrome hidden on paper. */
+body{margin:0;padding:16px;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#15241b;background:#fff}
+h1{font-family:Georgia,serif;font-weight:400;margin:0 0 8px}
+button{font:inherit;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #1d5c3f;background:#1d5c3f;color:#fff;cursor:pointer}
+a{color:#1d5c3f}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,44mm);gap:4mm;margin-top:16px}
+.sheet figure{margin:0;padding:2mm;border:1px dashed #c8643b;break-inside:avoid}
+.sheet img{display:block;width:40mm;height:auto}
+@media print{.no-print{display:none}body{padding:0}.sheet{margin:0}}

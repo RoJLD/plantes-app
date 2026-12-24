@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes plantes</title>
+<meta name="description" content="Vérifie la terre, réponds d’un geste : l’app apprend l’arrosage de chaque plante.">
+<meta name="theme-color" content="#1d5c3f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="hd">
+      <div><h1>Mes plantes</h1><p id="sum">Chargement…</p></div>
+      <div class="hd-acts">
+        <button class="btn on-band" data-a="new">+ Ajouter une plante</button>
+        <button class="btn on-band ghost" data-a="stock" aria-label="Stock et liste de courses">Stock</button>
+        <button class="btn on-band ghost" data-a="health" aria-label="Santé des plantes : soins en cours et guide des maux">Santé</button>
+        <button class="btn on-band ghost" data-a="account" aria-label="Compte et réglages">Compte</button>
+      </div>
+    </div>
+    <h2 class="round-title">Tournée du jour</h2>
+    <div class="round" id="round"></div>
+  </div>
+</header>
+
+<div class="banner" id="banner" role="status" hidden></div>
+
+<main class="band">
+  <div class="wrap">
+    <section id="v-signin" hidden>
+      <h2>Bienvenue</h2>
+      <p class="meta">Ton compte s’ouvre avec une passkey : l’empreinte, le visage ou le code de ton appareil. Aucun mot de passe.</p>
+      <div class="row"><button class="btn" id="signin">Se connecter avec une passkey</button></div>
+      <h3 class="group">Pas encore de compte</h3>
+      <form class="row" id="signup">
+        <input id="signup-name" class="f" placeholder="Ton prénom ou un pseudo" required maxlength="60" aria-label="Nom affiché" autocomplete="nickname">
+        <button class="btn">Créer mon compte</button>
+      </form>
+      <p class="meta" id="signin-note"></p>
+    </section>
+
+    <section id="v-main">
+      <div class="bar2"><h2>Collection</h2><label class="meta">Pièce <select class="f" id="room"></select></label></div>
+      <p class="note" id="samples"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+</main>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dt">
+  <div class="panel">
+    <button class="x" data-a="close" aria-label="Fermer">×</button>
+    <div id="dc"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="/app.js"></script>
+<script src="/devkit/devkit.js" data-app="plantes" data-version="0.4.0"></script>
+</body>
+</html>

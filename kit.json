@@ -1,0 +1,50 @@
+{
+  "kit_version": "0.5.0",
+  "app": "plantes",
+  "bucket": "data/bucket",
+  "pieces": ["install", "claude", "bucket", "devkit", "runtime", "bus"],
+  "artifact": {
+    "page": "web/index.html",
+    "web": "web",
+    "mounts": { "/core/": "src/core/", "/devkit/": "devkit/" },
+    "fixture": "data/face/fixture.json",
+    "search": "Plantes en face artefact : la tournée du jour, les plantes d'exemple et leur arrosage, le stock et sa liste de courses, en lecture seule. Une copie de revue de la page de l'app, reconstruite depuis son dépôt, sur ses données d'exemple.",
+    "record": {
+      "source": "sandbox",
+      "env": {
+        "PLANTES_DB": "{tmp}/face.db",
+        "PLANTES_BLOBS": "{tmp}/blobs",
+        "PLANTES_PROFILE": "{tmp}/profile.json",
+        "PLANTES_AUTH": "local",
+        "PLANTES_ADOPT_LOCAL": "",
+        "PLANTES_PUBLIC_ORIGIN": "",
+        "PLANTES_VIA_HOST": "",
+        "PLANTES_REMINDERS": "off",
+        "PLANTES_VAPID_PUBLIC_KEY": "",
+        "PLANTES_VAPID_PRIVATE_KEY": "",
+        "PLANTES_VAPID_SUBJECT": "",
+        "MAISON_ZONES_URL": "",
+        "MAISON_ZONES_TOKEN": "",
+        "ANTHROPIC_API_KEY": ""
+      },
+      "seed": [
+        { "post": "/api/stock", "file": "fixtures/face-seed/stock-terreau.json" },
+        { "post": "/api/stock", "file": "fixtures/face-seed/stock-engrais.json" },
+        { "post": "/api/stock", "file": "fixtures/face-seed/stock-billes.json" }
+      ],
+      "paths": [
+        "/auth/me",
+        "/api/plants",
+        "/api/settings",
+        "/api/stock",
+        "/api/household",
+        "/api/push",
+        "/api/ai",
+        "/api/maison/zones",
+        { "each": "/api/plants", "key": "id", "path": "/api/plants/{id}/events" },
+        { "each": "/api/plants", "key": "id", "path": "/api/plants/{id}/photos" },
+        { "each": "/api/plants", "key": "id", "path": "/api/plants/{id}/label" }
+      ]
+    }
+  }
+}
