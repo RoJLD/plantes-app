@@ -2,6 +2,7 @@
   "name": "plantes",
   "version": "0.1.0",
   "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Plantes: houseplant care that learns each plant's watering interval",
   "type": "module",
   "engines": {
