@@ -1,0 +1,51 @@
+{
+  "name": "plantes",
+  "version": "0.1.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "Plantes: houseplant care that learns each plant's watering interval",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "tsx src/node/server.ts",
+    "test": "vitest run",
+    "test:report": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "icons": "node tools/make-icons.mjs",
+    "vapid-keys": "node tools/vapid-keys.mjs",
+    "reminders": "tsx src/node/reminders.ts"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "aedes": "1.2.0",
+    "eslint": "^10.16.0",
+    "jsqr": "^1.4.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@hono/node-server": "^2.1.11",
+    "@hub/web-kit": "file:vendor/hub-web-kit",
+    "@simplewebauthn/server": "^14.1.0",
+    "hono": "^4.13.23",
+    "mqtt": "5.17.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

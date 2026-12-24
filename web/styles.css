@@ -1,0 +1,158 @@
+/* Plantes' page: the prototype's look (« a gardener's tray of tagged nursery pots »): white ground, leaf green, terracotta,
+   sun yellow for what needs a look. Light and dark follow the devkit's day/night button (<html data-theme>) or the
+   system. The fonts are the system's: the page loads nothing from another origin. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1812);--ink:light-dark(#15241b,#e4eee7);--mute:light-dark(#566a5d,#9fb5a6);--leaf:light-dark(#1d5c3f,#2c7651);--soft:light-dark(#eaf3ed,#15261c);--line:light-dark(#d5e2da,#25392c);--card:light-dark(#ffffff,#132119);--pot:#c8643b;--sun:#f2b705;--lf:light-dark(#2f7a4e,#4f9c6c);--warn:light-dark(#9a6b00,#f2b705)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,"Times New Roman",serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:30px}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--leaf);background:var(--leaf);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--leaf)}
+.btn.on-band{background:#fff;color:#1d5c3f;border-color:#fff}
+.btn.on-band.ghost{background:transparent;color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.meta{color:var(--mute);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.group{font-size:20px;margin:22px 0 8px}
+.f,select.f{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg)}
+
+/* the green band: title, round of the day */
+.top{background:var(--leaf);color:#fff}
+.top .wrap{display:grid;gap:18px}
+.hd{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.hd h1{font-size:clamp(34px,5vw,50px)}
+.hd p{margin:6px 0 0;opacity:.88}
+.hd-acts{display:flex;gap:8px;flex-wrap:wrap}
+.round-title{font-size:24px}
+.round{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+.rc{flex:0 0 288px;scroll-snap-align:start;background:var(--card);color:var(--ink);border-radius:18px;padding:14px;display:grid;grid-template-columns:76px 1fr;gap:8px 12px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.rc .art{width:76px;height:76px}
+.rc h3{font-size:21px}
+.empty{background:rgba(255,255,255,.12);border-radius:18px;padding:18px 20px;max-width:560px}
+.acts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.acts button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);cursor:pointer;font-size:14px;font-weight:600;line-height:1.15;padding:4px}
+.acts button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.acts button:hover{border-color:var(--leaf)}
+.wt{grid-column:1/-1;display:flex;gap:6px;align-items:center;font-size:14px}
+.wt input{width:100%;min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
+.wt button{min-height:40px;border-radius:10px;border:1.5px solid var(--leaf);background:transparent;color:var(--leaf);font-weight:600;padding:0 12px;cursor:pointer}
+.gauge{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--lf)}
+.gauge.low i{background:var(--sun)}
+.art{display:block;border-radius:14px;overflow:hidden;background:var(--soft)}
+.art img,.art svg{display:block;width:100%;height:100%;object-fit:cover}
+
+/* the collection */
+.bar2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.note button{background:none;border:0;color:var(--leaf);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,calc(50% - 8px)),1fr));gap:16px;margin-top:16px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:12px;background:var(--card);text-align:left;cursor:pointer;display:grid;gap:8px}
+.tile:hover{border-color:var(--leaf)}
+.tile .art{aspect-ratio:1}
+.tile h3{font-size:20px}
+.when{font-size:14px;color:var(--leaf)}
+.when.due{color:var(--warn)}
+.banner{background:var(--sun);color:#15241b;padding:10px max(5vw,16px);font-size:14px}
+
+/* the dialogs: a plant's card, a new plant, the account */
+.dlg{border:0;padding:0;background:transparent;width:min(660px,100% - 16px);max-height:calc(100% - 16px)}
+.dlg::backdrop{background:rgba(10,25,16,.55)}
+.panel{background:var(--bg);color:var(--ink);border-radius:22px;padding:22px;position:relative;max-height:calc(100dvh - 24px);overflow:auto}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:24px;cursor:pointer}
+.sec{border-top:1.5px solid var(--line);padding-top:14px;margin-top:16px}
+.sec h3{font-size:20px;margin-bottom:8px}
+.fh{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding-right:44px}
+.fh .art{width:110px;height:110px}
+.fh h2{font-size:30px}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fm label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.fm input,.fm select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink);width:100%}
+.fm .ck{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:16px}
+.fm .ck input{width:22px;min-height:22px}
+.scan{background:var(--sun);color:#15241b;border-radius:14px;padding:12px 14px;margin:12px 0 0}
+.qr{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.qr .tag{background:#fff;border:2px dashed var(--pot);border-radius:14px;padding:8px;width:160px;height:auto}
+.log{margin:0;padding:0;list-style:none;font-size:14px}
+.log li{display:flex;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.log b{white-space:nowrap;font-weight:600;min-width:90px}
+.danger{color:#b3261e;border-color:#b3261e}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 16px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+@media(max-width:600px){.panel{padding:18px}.fm{grid-template-columns:minmax(0,1fr)}.fh{grid-template-columns:80px 1fr}.fh .art{width:80px;height:80px}.fh h2{font-size:24px}}
+
+/* follow-up photos: the history, the before/after slider, the camera with the previous photo in transparency */
+.art{position:relative}
+.art img{position:absolute;inset:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn.file{display:inline-flex;align-items:center;cursor:pointer}
+.btn.file:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.phs figure{margin:0;display:grid;gap:4px}
+.phs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--soft);display:block}
+.phs figcaption{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:13px;color:var(--mute)}
+.mini{min-width:32px;min-height:32px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font-size:13px;padding:0 8px}
+.mini[data-c]{border-color:#b3261e;color:#b3261e}
+.cmp-t{font-size:18px!important;margin:16px 0 8px}
+.cmp{--cut:50%;position:relative;width:100%;margin:0 auto;border-radius:14px;overflow:hidden;background:var(--soft)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .aft{clip-path:inset(0 0 0 var(--cut))}
+.cmp .cut{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.cmp .lb{position:absolute;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;border-radius:999px;padding:2px 10px}
+.cmp .lb.l{left:8px}.cmp .lb.r{right:8px}
+.slider{width:100%;margin:10px 0;accent-color:var(--leaf);min-height:32px}
+.cam{position:relative;width:100%;margin:10px auto 0;border-radius:14px;overflow:hidden;background:#000}
+.cam video,.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cam .ghost{opacity:.4;pointer-events:none}
+.cam .shot[hidden]{display:none}
+.op{display:flex;gap:10px;align-items:center;margin-top:8px}
+.op input{flex:1;accent-color:var(--leaf)}
+
+/* the stock and the shopping list */
+.stk li{justify-content:space-between;align-items:center}
+.stk li>span:first-child{display:grid;gap:2px}
+.stk b{min-width:0;white-space:normal}
+.stk .qty{display:flex;gap:6px;flex:none}
+.stk .mini{min-width:40px;min-height:40px;font-size:16px}
+.stk-g{font-size:14px;color:var(--mute);margin:12px 0 4px;font-family:inherit;letter-spacing:0}
+
+/* the identification's candidates */
+.chips button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);padding:0 14px;cursor:pointer;font-weight:600}
+.chips button small{font-weight:400;color:var(--mute)}
+.chips button.on{border-color:var(--leaf);background:var(--leaf);color:#fff}
+.chips button.on small{color:#fff}
+
+/* a photo's diagnosis */
+.diag{background:var(--soft);color:var(--ink)}
+.diag.bad{background:#f6d7cf;color:#15241b}
+.diag.ok{background:#d9eedf;color:#15241b}
+.diag .log li{border-color:rgba(0,0,0,.12)}
+.diag .log b{min-width:0}
+
+/* the health record (SPEC §5.12) */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chips .chip{min-height:36px;font-weight:500;font-size:14px;text-align:left}
+.episode{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.episode.due{border-color:var(--sun)}
+.episode.healed{opacity:.8}
+.episode .log b{min-width:70px}
+details.mal{border-top:1px solid var(--line);padding:6px 0}
+details.mal summary{cursor:pointer;padding:4px 0}
+details.mal p{margin:6px 0}
+.mini.wide{flex:none;margin-left:auto;align-self:center}
+.pick li>span:first-child{flex:1;display:grid;gap:2px}
+.pick b{min-width:0;white-space:normal}
+.sick{color:#b3261e;font-weight:600}
+
+/* the chat about a plant */
+.chat li{white-space:pre-wrap}
+.chat b{min-width:56px}
+.chat li.a span{color:var(--ink)}
+textarea.f{font:inherit;resize:vertical;color:var(--ink)}
