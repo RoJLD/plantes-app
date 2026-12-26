@@ -3,7 +3,7 @@
 // late) and the health record's re-checks that have come, and sends « Tournée : N plantes · M soins à revoir » to each
 // of their devices when either is not 0. A device whose push service answers
 // 404 or 410 is forgotten. The server runs a pass every 15 minutes (startReminders); `pnpm reminders` runs one, for a
-// host's own scheduler. Taken from Maison's (RoJLD/maison src/push/reminders.ts).
+// host's own scheduler. Taken from Maison's (src/push/reminders.ts).
 import { todayIn } from "../core/days.js";
 import { reminderDue, reminderMessage, timeIn, type ReminderMessage } from "../core/reminder.js";
 import type { Household, PushRow, Store } from "../store/store.ts";

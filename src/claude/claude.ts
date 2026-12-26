@@ -1,4 +1,4 @@
-// Plantes and the Claude API (SPEC §6, ADR « identification and photos »): the server alone calls it, with the host's
+// Plantes and the Claude API (SPEC §6): the server alone calls it, with the host's
 // key (ANTHROPIC_API_KEY, a secret the owner adds himself; never on the client nor in the repo). Each feature (the
 // identification, the diagnosis, the chat) is off with a clear message when the key is absent. The app depends on
 // `AskClaude`, so the tests give it a fake and spend nothing.
@@ -30,7 +30,7 @@ export type AskClaude = (r: ClaudeRequest) => Promise<ClaudeAnswer>;
 
 /**
  * The Claude features as the API sees them: the caller (null: off, with `why`), the identification's entry (the hub
- * kit's AI entry, wi-brain-hub-kit-migrate-apps), each feature's model, the daily cap.
+ * kit's AI entry), each feature's model, the daily cap.
  */
 export interface Ai {
   ask: AskClaude | null;

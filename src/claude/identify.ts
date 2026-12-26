@@ -1,5 +1,5 @@
 // Identification by photo (SPEC §6, wi-plantes-identify): the prototype's prompt and JSON contract, sent with the
-// client-resized photo through the hub kit's AI entry (@hub/web-kit/ai, hub-apps ADR-027); the answer is checked
+// client-resized photo through the hub kit's AI entry (@hub/web-kit/ai, ADR-027); the answer is checked
 // against its shape before the page sees it.
 import type { SampleCallOptions } from "@hub/web-kit/ai";
 import type { Light } from "../core/care.js";

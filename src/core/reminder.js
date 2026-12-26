@@ -1,6 +1,6 @@
 // @ts-check
 // The daily reminder (SPEC §2 #8, §5.6): when a member's is due, and what it says. One notification a day, none when
-// the round is empty. Taken from Maison's (RoJLD/maison src/core/reminder.js).
+// the round is empty. Taken from Maison's (src/core/reminder.js).
 
 /**
  * The local time `HH:MM` (24 h) in a time zone.

@@ -1,4 +1,4 @@
--- Plantes' follow-up photos (wi-plantes-photos, ADR « identification and photos »): the image itself is a blob (a file
+-- Plantes' follow-up photos (wi-plantes-photos): the image itself is a blob (a file
 -- under data/ on Node, an R2 object on Workers), never in the database; a row keeps its key, type, size and
 -- dimensions. Every photo belongs to a household, like every row; its date is the local day it was taken (SPEC §3.5).
 
