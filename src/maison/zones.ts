@@ -1,4 +1,4 @@
-// Plantes reads Maison's zones (SPEC §5.9, RoJLD/maison SPEC §5.3): each zone of the home with its light this month
+// Plantes reads Maison's zones (SPEC §5.9, SPEC §5.3): each zone of the home with its light this month
 // and its room's last readings, from Maison's server with Plantes' own read token (`Authorization: Bearer <token>`).
 // A plant takes the zone of its room (its zoneId) and, once linked, the zone's light. Without MAISON_ZONES_URL or
 // MAISON_ZONES_TOKEN, or while Maison is away, Plantes works as before with the last zones it read, or none.

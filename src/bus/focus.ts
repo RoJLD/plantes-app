@@ -5,7 +5,7 @@
 import type { Store } from "../store/store.ts";
 import { roundData, type BusLink, type Round } from "./link.ts";
 
-/** App Focus's session_fin v1 data (hub-apps docs/bus.md), the fields Plantes reads. */
+/** App Focus's session_fin v1 data (hub docs/bus.md), the fields Plantes reads. */
 export interface FocusEnd {
   sessionId: string;
   minutes: number;

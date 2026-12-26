@@ -1,5 +1,5 @@
 // Plantes on Node: the PWA (web/) and the API over a local SQLite store, on the hub kit's server
-// (@hub/web-kit/server/node, hub-apps ADR-017): 127.0.0.1 only, the Host check, the page's guards, /auth/* rate limited.
+// (@hub/web-kit/server/node, ADR-017): 127.0.0.1 only, the Host check, the page's guards, /auth/* rate limited.
 //
 //   pnpm dev                                  # http://127.0.0.1:8800/, one local user, data\plantes.db
 //   pnpm dev -- --port 8793                   # how the hub's launcher passes the machine's port
@@ -11,7 +11,7 @@
 //   $env:PLANTES_BLOBS = 'D:\plantes-blobs'     # where photos' files go (default: the store's folder, data\photos\...)
 // data/profile.json (install.ps1 -Profile network) sets these for the network profile; the environment overrides it.
 //   $env:PLANTES_PROFILE = '<file>'           # another profile file (a missing one: local); the artifact face's sandbox
-//                                             # record names one in its throwaway folder (kit.json artifact, hub-apps ADR-059)
+//                                             # record names one in its throwaway folder (kit.json artifact, ADR-059)
 import { serveStatic } from "@hono/node-server/serve-static";
 import { cspWith } from "@hub/web-kit/server";
 import { buildServer as kitServer, hostAllowed as kitHostAllowed, portFrom as kitPortFrom, startServer } from "@hub/web-kit/server/node";

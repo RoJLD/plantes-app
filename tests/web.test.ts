@@ -88,7 +88,7 @@ function client() {
   const net = { up: true, readOnly: false };
   const fetchFn = async (url: string, init: RequestInit) => {
     if (!net.up) throw new TypeError("network down");
-    // as the artifact face's fixture answers every write (hub-apps ADR-059)
+    // as the artifact face's fixture answers every write (ADR-059)
     if (net.readOnly && init.method !== "GET") return Response.json({ error: "Refusé : lecture seule", readOnly: true }, { status: 403 });
     return app.request(url, init);
   };

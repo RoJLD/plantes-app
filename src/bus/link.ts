@@ -1,11 +1,11 @@
-// Plantes on the hub's bus (SPEC §5.8, hub-apps docs/bus.md) through the kit's client (bus/node.js), as the identity
+// Plantes on the hub's bus (SPEC §5.8, hub docs/bus.md) through the kit's client (bus/node.js), as the identity
 // « plantes »: it keeps the retained round of the day (hub/plantes/etat/tournee) current, which Maison's morning card
 // and daily reminder read, and says when a plant enters the round (hub/plantes/soif) and when one is watered
 // (hub/plantes/arrosee). Without HUB_BUS_URL, or while the broker is away, Plantes works as before.
 import type { Store } from "../store/store.ts";
 import type { Pause } from "./focus.ts";
 
-/** App Focus's session end (hub-apps docs/bus.md), which Plantes reads (SPEC §5.8.1). */
+/** App Focus's session end (hub docs/bus.md), which Plantes reads (SPEC §5.8.1). */
 export const FOCUS_END_TOPIC = "hub/focus/session_fin";
 
 /** The kit's client as Plantes uses it (bus/node.js, kit 0.5.0), typed here: the kit's files are the kit's, untouched. */
@@ -100,7 +100,7 @@ export function offBus(why = "HUB_BUS_URL is not set"): BusLink {
 
 /**
  * The variable Plantes' own password is read from first: HUB_BUS_PASSWORD_<ID>, the identity upper-cased with `-` as
- * `_` (hub-apps kit 0.18.0's passwordVar). HUB_BUS_PASSWORD, read after it, is also the hub-bus bridge's variable.
+ * `_` (hub kit 0.18.0's passwordVar). HUB_BUS_PASSWORD, read after it, is also the hub-bus bridge's variable.
  */
 export const passwordVar = (identity: string) => `HUB_BUS_PASSWORD_${identity.toUpperCase().replace(/-/g, "_")}`;
 
@@ -144,7 +144,7 @@ export async function connectPlantesBus({ env = process.env, mqtt, log = () => {
       lastPause = { sessionId: p.sessionId, aVerifier: p.aVerifier, minutes: p.minutes, at: new Date().toISOString() };
       return sent(bus.publish("pause", { ...p }), "pause");
     },
-    // every identity reads hub/# (hub-apps docs/bus.md): a message failing the contract's checks is set aside
+    // every identity reads hub/# (hub docs/bus.md): a message failing the contract's checks is set aside
     onFocusEnd: (fn) => bus.subscribe(FOCUS_END_TOPIC, ({ msg, ok }) => {
       if (ok && msg) fn(msg.data);
     }),

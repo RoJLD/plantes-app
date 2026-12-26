@@ -1,4 +1,4 @@
-// The artifact face's seed (kit.json artifact, hub-apps ADR-059): `hub.ps1 artifact plantes` starts the server on a
+// The artifact face's seed (kit.json artifact, ADR-059): `hub.ps1 artifact plantes` starts the server on a
 // throwaway store, where the new household gets the app's invented samples (src/store/samples.ts), posts the stock of
 // fixtures/face-seed/, then records the page's reads. The stock must still be accepted, and every read the face records
 // must answer, or the face would show less than its seed says.

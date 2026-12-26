@@ -1,4 +1,4 @@
-// The blob store (SPEC §5, ADR « identification and photos »): photos are blobs, never in the database. One small
+// The blob store (SPEC §5): photos are blobs, never in the database. One small
 // interface, so the same API runs on files under data/ (Node, src/node/blobs-file.ts), on R2 (Workers) and in memory
 // (the tests); an S3-compatible store is another adapter.
 
