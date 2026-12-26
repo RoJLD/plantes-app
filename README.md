@@ -2,6 +2,8 @@
 
 Houseplant care that learns: the app asks to check each plant's soil, you answer in one gesture, and it learns each plant's watering interval. An installable web app, in French.
 
+For anyone who wants healthy houseplants without having to think about them.
+
 ## Run it
 
 Node.js 24 or later, and [pnpm](https://pnpm.io).
